@@ -1,99 +1,70 @@
-# Hardware：硬件与嵌入式学习
+# Hardware · 51 / STM32 / ESP32 嵌入式实战与硬件实验库
 
-硬件资产、51 / STM32 / ESP32 学习工程、嵌入式实验台和 Hardwire 诊断工具，统一在这个仓库维护。
+面向嵌入式学习者和硬件创客的实战仓库：拿起一块板子，就能找到 51/AT89S52 入门工程、STM32 课程模板与综合实验、ESP32 机械臂控制器、嵌入式实验台，以及对应的接线、烧录和本地硬件体检工具。
 
-`embedded-learning` 原是旧的学习仓库。主要工程已于 2026-09-15 迁入本仓库，2026-11-26 进一步核对旧文件、补齐遗漏资料并整理入口，随后删除该旧仓库（文件与历史留存见[归集核对记录](docs/REPOSITORY_CONSOLIDATION.md)）。以后从这里查资料、做实验、更新记录即可；`hardwire/` 是本仓库里的诊断模块。
+## 按目标开始
 
-## 从这里开始
+| 你想做什么 | 从这里打开 | 你能拿到什么 |
+| --- | --- | --- |
+| 先学 51 单片机 | [51 工程目录](mcu/51/) · [整理课程](mcu/51/51_mcu/README.md) | 按课整理的 Keil C51 源码，以及原课程资料包 |
+| 用 AT89S52 做最小点灯实验 | [AT89S52 + SDCC 工程](mcu/51/at89s52_blink_sdcc/README.md) | 独立最小工程、LED/数码管示例和烧录说明 |
+| 系统学 STM32 | [STM32 学习指引](mcu/stm32/learning/学习指引.md) · [STM32 工程目录](mcu/stm32/) | GPIO、OLED、中断、定时器、ADC、DMA、串口与 I2C/SPI 课程 |
+| 把 STM32 外设组合成项目 | [课程综合项目](mcu/stm32/projects/course_capstone/README.md) | 用 `APP` 选择机械臂、网关、小车、记录器等工程入口 |
+| 做一个 ESP32 机械臂控制器 | [ESP32 双模控制器](mcu/esp32/esp32_arm_controller/README.md) | Wi-Fi / BLE、舵机命令与 PlatformIO 固件 |
+| 做 STM32 / 51 / HPAD / WM8960 综合实验 | [嵌入式实验台](lab/embedded-lab-monorepo/README.md) | 共用驱动、示例工程、主机检查脚本和各自验证边界 |
+| 查接线、串口和烧录方法 | [接线与烧录记录](docs/BOARD_WIRING_AND_FLASHING.md) | 板卡接线、端口、下载器和固件操作记录 |
+| 检查现有板卡与配件 | [硬件资产总表](docs/HARDWARE_ASSETS.md) · [板卡档案](docs/boards/) | 设备规格、接口、历史实测与当前归属 |
+| 给 Linux 小主机做只读体检 | [Hardwire 诊断工具](#hardwire-诊断工具) | 本地/远程只读采集、快照对比与多板卡横评 |
 
-| 你要做什么 | 入口 |
-| --- | --- |
-| 看全部嵌入式学习路线、选第一个实验 | [学习与实验导航](docs/START_HERE.md) |
-| 查已有设备、配件和用途 | [硬件资产总表](docs/HARDWARE_ASSETS.md) |
-| 学 51 单片机，找整理版、原课程和 AT89S52 工程 | [51 工程目录](mcu/51/) |
-| 学 STM32，找课程、模板和综合项目 | [STM32 工程目录](mcu/stm32/) |
-| 找 ESP32 机械臂控制器 | [ESP32 工程](mcu/esp32/esp32_arm_controller/README.md) |
-| 做 STM32 / 51 / HPAD / WM8960 综合实验 | [嵌入式实验台](lab/embedded-lab-monorepo/README.md) |
-| 查接线和烧录 | [接线与烧录记录](docs/BOARD_WIRING_AND_FLASHING.md) |
-| 找旧开发笔记、接线图和迁移对应关系 | [旧资料索引](docs/legacy/embedded-learning/INDEX.md) · [归集核对记录](docs/REPOSITORY_CONSOLIDATION.md) |
+## 快速开始（三步）
 
-设备当前归属以资产总表为准；旧学习记录里的工具版本、串口号和历史验收结果不代表本次已复测。
+1. 先选第一块板：点灯从 [AT89S52 点灯工程](mcu/51/at89s52_blink_sdcc/README.md)，STM32 从 [第一课](mcu/stm32/learning/lesson_2-1/) 开始，ESP32 直接看 [双模控制器说明](mcu/esp32/esp32_arm_controller/README.md)。
+2. 按目标板核对[接线与烧录记录](docs/BOARD_WIRING_AND_FLASHING.md)，确认芯片型号、下载器和串口后再烧录。
+3. 不接板也能先检查本机诊断工具：`python3 -m hardwire collect --local`。
 
----
+综合实验台的软件检查从仓库根目录运行（会生成构建产物，不代表真板验收）：
 
-## 内容范围
+```bash
+cd lab/embedded-lab-monorepo
+bash scripts/check-all.sh
+```
 
-- **本仓库职责（100% 聚焦实物硬件与微控制器）**：
-  - **微控制器工程（MCU）**：51 单片机、STM32、ESP32 机械臂控制器及嵌入式外设代码（`mcu/`）。
-  - **嵌入式实验工作区**：嵌入式综合工程 Monorepo（`lab/embedded-lab-monorepo`）。
-  - **硬件大夫诊断探针（Hardwire）**：零侵入、证据驱动的单板计算机（树莓派 5、ROCK 5C、J1900、东芝笔记本）硬件体检、状态快照与版本 Diff（`hardwire/`）。
-  - **硬件烧录工具链**：烧录脚本、跨端工具与引脚图（`tools/`、`docs/`）。
-- **非本仓库职责（严格物理隔离）**：
-  - 云端 VPS 舰队运维、公网域名解析、监控中心（该职责 100% 归属于 `Ops-Vault`）。
-  - 实物板卡作为边缘服务器的角色监控，已集成在全局 `fleet-status` 中统一管理。
-
----
-
-## 仓库结构速览
+## 仓库里有什么
 
 | 目录 | 内容 |
 | --- | --- |
-| [mcu/](mcu/) | 51、STM32、ESP32 单片机与控制器工程 |
-| [lab/](lab/) | 嵌入式综合实验台，保留各子项目的构建与验证入口 |
-| [hardwire/](hardwire/) | 硬件探针、只读诊断与基线测试 |
-| [tools/](tools/) | 烧录、环境与跨端工具 |
-| [snapshots/](snapshots/) | 历史硬件体检快照 |
-| [tests/](tests/) | 诊断工具的自动检查 |
-| [docs/](docs/) | 资产、学习导航、接线、板卡档案、案例与旧资料 |
+| `mcu/51/` | 51 单片机整理课程、AT89S52/SDCC 最小工程和原课程资料 |
+| `mcu/stm32/` | 按章节组织的 STM32 学习工程、模板和课程综合项目 |
+| `mcu/esp32/` | ESP32 机械臂双模控制器与外设固件 |
+| `lab/embedded-lab-monorepo/` | STM32F103、STC89C52、HPAD 和 WM8960 共用实验台 |
+| `hardwire/` | 只读硬件探针、状态快照与板卡对比诊断 |
+| `tools/` | 烧录脚本、跨端同步与 RockDepth 板端部署工具 |
+| `docs/` | 学习导航、资产总表、接线烧录、板卡档案、案例和旧资料索引 |
+| `snapshots/` | 历史硬件体检快照 |
+| `tests/` | 诊断工具的自动检查 |
 
----
+## 烧录、接线与真实板卡边界
 
-## Hardwire 诊断工具快速上手
+- 先核对实物：板卡型号、供电、串口、下载器和跳线帽要以手上的板子为准，不要直接套用历史记录里的串口号或工具版本。
+- 编译通过不等于真板通过：本仓库的离线构建和测试不连接开发板，烧录成功也不等于外设功能已经验收。
+- 51 不同目标芯片的下载方式不同：STC89C52、AT89S52 分别看 [实验台 51 说明](lab/embedded-lab-monorepo/mcs51/README.md) 和 [AT89S52 工程](mcu/51/at89s52_blink_sdcc/README.md)。
+- ESP32 机械臂默认使用 AP 热点模式（`192.168.4.1`）时先确认固件已烧录，再连接设备热点。
+- 硬件体检只做只读采集，不修改固件、不接管设备；HPAD 的 `real` 后端尚未接入真实板卡，先按 [HPAD 快速上手](lab/embedded-lab-monorepo/rpi_hpad/QUICKSTART.md) 使用 `mock / replay`。
+- [板卡档案](docs/boards/) 与 `snapshots/` 是历史记录，设备当前状态以[硬件资产总表](docs/HARDWARE_ASSETS.md)为准。
+
+## Hardwire 诊断工具
 
 ```bash
-# 1. 本地整机体检
 python3 -m hardwire collect --local
-
-# 2. 远程无侵入探测在手目标（替换为实际用户与主机）
 python3 -m hardwire collect --ssh user@device-host
-
-# 3. 远程无侵入探测 Radxa ROCK 5C Lite
-python3 -m hardwire collect --ssh rock-5c
-
-# 4. 采集 GM800 标准 Hardwire 快照
-python3 -m hardwire collect --ssh gm800 --save snapshots/gm800-hardwire.json
-
-# 5. 对比两次硬件快照
 python3 -m hardwire diff snapshots/rock-5c-before.json snapshots/rock-5c-after.json
-
-# 6. 查看嵌入式多板卡选型对比横评
 python3 -m hardwire matrix
 ```
 
----
+## 资料与维护
 
-## 板卡记录
-
-- [NSY-G16-Plus：完整 Armbian、200 GiB 根文件、NPU 当前不可用与温度差异记录](docs/boards/nsy-g16-plus.md)
-
-- [ROCK 5C Lite / RK3582 / 8GB：官方系统、无线 SSH 与 MobileNet NPU 验收](docs/boards/rock-5c-lite.md)
-- [国美云 GM800 / RK3566：无线重启恢复、双系统与固定 NPU 小模型验收](docs/boards/gm800.md)
-  - `snapshots/gm800-522.json` 保存网络与 NPU 验收字段；`gm800-hardwire.json` 保存标准探针事实，两者用途不同。
-- [国美云 GM800 第二台 GM260200534：安卓11双系统、10秒默认Ubuntu与NPU验收](docs/boards/gm800-534.md)
-
-- [康士达 K-B68TK-J1900 触摸工控机：硬件枚举、双 I211、6 路 COM 与无线扩展](docs/boards/j1900-b68tk.md)
-  - 2026-10-04 实测，含产品目录链接、原始采集证据与尚未完成的实物测试。
-
----
-
-## 真实体检与调优案例
-
-- [案例 001：Linux 宿主机端到端网络诊断、低风险可逆优化与前后复测](docs/cases/case-001-network-optimization.md)
-  - 核心场景：Wi-Fi 节能抖动排查、真实链路 vs 本地 TUN/代理识别、上游 DNS 与 BBR 拥塞控制无缝优化。
-
-## 硬件资产与项目规划
-
-- [我的硬件资产与实验平台](docs/HARDWARE_ASSETS.md)：2026-11-15回顾更新；包含主机/板卡、显卡电源、机器人、监控、光通信、车载与存储附件，以及已售出、待归并和未购买边界。
-- [淘机选型与升级限制附录](docs/HARDWARE_SELECTION_CONTEXT.md)：历史商品、HP主板/电源线索、CAN与旧NPU限制及官方规格差异。
-- [Frigate与HAOS监控计划](docs/FRIGATE_HAOS_PLAN.md)：候选设备、兼容性条件与分阶段验收。
-- [B68TK触摸J1900历史档案](docs/boards/j1900-b68tk.md)：2026-10-04检查结果与未验收接口。
+- 全部学习路线与选实验入口：[学习与实验导航](docs/START_HERE.md)
+- 设备、配件和用途：[硬件资产与实验平台](docs/HARDWARE_ASSETS.md)
+- 板卡接线与烧录：[接线与烧录记录](docs/BOARD_WIRING_AND_FLASHING.md)
+- 旧笔记、接线图和资料对应关系：[旧资料索引](docs/legacy/embedded-learning/INDEX.md)
+- 历史仓库归集记录：[docs/REPOSITORY_CONSOLIDATION.md](docs/REPOSITORY_CONSOLIDATION.md)
