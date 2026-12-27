@@ -2,7 +2,7 @@
 
 **完成日期**: 2025-12-07
 **学习章节**: 江协科技STM32入门教程 3-4
-**项目路径**: `/home/muqiao/dev/bolt/STM32PROJECT/learning/ch03_gpio/3-4 按键控制LED`
+**项目路径**: `/home/user/dev/bolt/STM32PROJECT/learning/ch03_gpio/3-4 按键控制LED`
 
 ---
 

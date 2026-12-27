@@ -3,14 +3,14 @@ Sync this Windows folder into WSL2 (Ubuntu-22.04) using rsync.
 
 Default:
   Windows source:  E:\web\embedded   (this script's directory)
-  WSL dest:        /home/muqiao/dev/embedded
+  WSL dest:        /home/user/dev/embedded
   Mode:            mirror (uses --delete)
 
 Examples:
   pwsh -NoProfile -File .\sync-to-wsl.ps1
   pwsh -NoProfile -File .\sync-to-wsl.ps1 -DryRun
   pwsh -NoProfile -File .\sync-to-wsl.ps1 -NoDelete
-  pwsh -NoProfile -File .\sync-to-wsl.ps1 -Distro Ubuntu-22.04 -Dest /home/muqiao/dev/embedded
+  pwsh -NoProfile -File .\sync-to-wsl.ps1 -Distro Ubuntu-22.04 -Dest /home/user/dev/embedded
 
 Notes:
   - Requires rsync inside WSL: `sudo apt-get update && sudo apt-get install -y rsync`
@@ -21,7 +21,7 @@ Notes:
 param(
   [string]$Distro = "Ubuntu-22.04",
   [string]$Source = (Split-Path -Parent $PSCommandPath),
-  [string]$Dest = "/home/muqiao/dev/embedded",
+  [string]$Dest = "/home/user/dev/embedded",
   [switch]$DryRun,
   [switch]$NoDelete,
   [switch]$Progress,

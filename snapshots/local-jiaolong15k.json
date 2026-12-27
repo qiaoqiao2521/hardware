@@ -1,5 +1,5 @@
 {
-  "machine_id": "muqiao-Jiaolong15K-Series-GM5BGEE",
+  "machine_id": "device-Jiaolong15K-Series-GM5BGEE",
   "arch": "x86_64",
   "collected_at": 1789428560.9587312,
   "facts": [
@@ -14,7 +14,7 @@
       "category": "system",
       "source": "uname",
       "key": "hostname",
-      "value": "muqiao-Jiaolong15K-Series-GM5BGEE",
+      "value": "device-Jiaolong15K-Series-GM5BGEE",
       "timestamp": 1789428560.9587476
     },
     {

@@ -174,7 +174,7 @@ Then run any ESP32 project that uses the WiFi. Look at the gateway output, it sh
 
 If your ESP32 project is an HTTP server, you can connect to it from your browser at http://localhost:9080/. The connection will be forwarded by the gateway to the default HTTP port (80) on the simulated ESP32.
 
-You can forward a different port by running the IoT gateway with the --forward option, e.g. --forward 1234:10.13.37.2:8080. This will forward all TCP connections to port 1234 on your computer to port 8080 on the simulated ESP32.
+You can forward a different port by running the IoT gateway with the --forward option, e.g. --forward 1234:192.0.2.2:8080. This will forward all TCP connections to port 1234 on your computer to port 8080 on the simulated ESP32.
 
 Note: The Private IoT Gateway is not currently supported in Safari due to a technical limitation. Please use a different browser (e.g. Chrome, Firefox, Edge).
 

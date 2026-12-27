@@ -65,7 +65,7 @@ void Boot_Animation(void)
 void Show_MainScreen(uint32_t counter, uint32_t uptime_sec)
 {
     // 第一行：标题
-    OLED_ShowString(1, 1, "=== MUQIAO ===");
+    OLED_ShowString(1, 1, "=== STM32 ===");
 
     // 第二行：计数器
     OLED_ShowString(2, 1, "Count:");

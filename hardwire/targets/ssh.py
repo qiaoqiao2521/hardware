@@ -11,7 +11,7 @@ class SSHCollector:
     def collect(cls, ssh_target: str, timeout: int = 10) -> EvidenceBundle:
         """
         通过 SSH 在远程设备上执行只读探针脚本
-        ssh_target 可以是 ~/.ssh/config 别名（如 muqiaopi、rock-5c），或者是 user@host 格式
+        ssh_target 可以是 ~/.ssh/config 别名（如 device-pi、rock-5c），或者是 user@host 格式
         """
         ssh_cmd = [
             "ssh",

@@ -6,7 +6,7 @@
 - Use the Python Launcher instead:
   - Run scripts with `py -3 ...`
   - Example (chat export):
-    - `py -3 C:\Users\11614\.codex\skills\chat-history-exporter\scripts\export_chat_history.py --days 14 --sources codex --out E:\web\embedded\_tmp\codex-embedded-14d.jsonl`
+    - `py -3 C:\Users\user\.codex\skills\chat-history-exporter\scripts\export_chat_history.py --days 14 --sources codex --out E:\web\embedded\_tmp\codex-embedded-14d.jsonl`
 
 ## Obsidian / Obsidian CLI
 
@@ -24,4 +24,4 @@
   - Before: runtime `1.12.7`, installer metadata `1.12.4`
   - After: `1.12.7 (installer 1.12.7)`
 - After upgrade, the CLI could not find Obsidian until the desktop app was started again.
-  - Verified working after launching `C:\Users\11614\AppData\Local\Programs\Obsidian\Obsidian.exe`
+  - Verified working after launching `C:\Users\user\AppData\Local\Programs\Obsidian\Obsidian.exe`

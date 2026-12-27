@@ -187,7 +187,7 @@
         "[    5.496413] systemd-journald[368]: File /var/log/journal/e1f280b1b57f435c8dc4b58a1968d048/system.journal corrupted or uncleanly shut down, renaming and replacing.",
         "[5662895.946534] systemd[1]: canvas-to-api.service: Failed to kill control group /system.slice/canvas-to-api.service, ignoring: Invalid argument",
         "[5662895.993647] systemd[1]: server-browser.service: Failed to kill control group /system.slice/server-browser.service, ignoring: Invalid argument",
-        "[5662896.006251] systemd[1]: muqiao-image-site-backend.service: Failed with result 'exit-code'."
+        "[5662896.006251] systemd[1]: image-site-backend.service: Failed with result 'exit-code'."
       ],
       "timestamp": 1789429585.039361
     }
@@ -264,7 +264,7 @@
             "[    5.496413] systemd-journald[368]: File /var/log/journal/e1f280b1b57f435c8dc4b58a1968d048/system.journal corrupted or uncleanly shut down, renaming and replacing.",
             "[5662895.946534] systemd[1]: canvas-to-api.service: Failed to kill control group /system.slice/canvas-to-api.service, ignoring: Invalid argument",
             "[5662895.993647] systemd[1]: server-browser.service: Failed to kill control group /system.slice/server-browser.service, ignoring: Invalid argument",
-            "[5662896.006251] systemd[1]: muqiao-image-site-backend.service: Failed with result 'exit-code'."
+            "[5662896.006251] systemd[1]: image-site-backend.service: Failed with result 'exit-code'."
           ]
         }
       ],

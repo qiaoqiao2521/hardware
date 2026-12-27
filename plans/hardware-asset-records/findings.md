@@ -40,7 +40,7 @@
 
 ## ROCK重新上线现场检查（2026-10-06）
 
-- 重查时电脑eno1已连接且ipv4.method=shared；DHCP租约明确rock-5c获得10.42.0.220。通过现有保存的SSH主机密钥确认后，以qiao连接成功；此前读取时eno1尚未连接，不能用旧Tailscale超时判断设备离线。
+- 重查时电脑eno1已连接且ipv4.method=shared；DHCP租约明确rock-5c获得10.0.0.x。通过现有保存的SSH主机密钥确认后，以qiao连接成功；此前读取时eno1尚未连接，不能用旧Tailscale超时判断设备离线。
 - 本次nproc及--all均8，online/present/possible均0-7，cpuinfo的A55/A76各4，未检出maxcpus/nr_cpus/nosmp限制。Armbian26.8.3、6.18.45-current-rockchip64，Linux内存7.7 GiB。
 - 确认nvmem provider为rockchip,rk3588-otp，只读cpu-code两字节为35 82、ip-state三字节为00 08 00；未读取唯一标识。实际SoC已确认RK3582。当前主线policy会得到c0 9e 04，但现场8核均在线；实际启动链处理原因待核实，不称特殊料、解锁或稳定性通过。
 - GPU掩码bit3有原始标记；设备树没有GPU节点，DRM没有render节点。NPU三个节点只属于枚举，不证明推理、TOPS或健康。

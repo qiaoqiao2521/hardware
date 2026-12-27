@@ -47,4 +47,4 @@
 
 [脱敏状态摘录](../../snapshots/nsy-g16-plus-20261009-status.json)保存此前存储回执、NPU 状态、用户温度估计与来源 SHA256；它是历史证据摘录，本次没有重新采集设备。
 
-原始资料位于本机 `/home/muqiao/下载/NSY-G16-Plus-TTL-20261006`。扩容后恢复须使用 `storage-expand-20261009/expanded-root.itb`，SHA256 `a949f04090fab717229e77d604926fda33fda8af89cb230af445c0f208f91246`；旧仅接受 8 GiB 的启动包不能启动新根文件。备份、大镜像和原始日志继续保留本地。
+原始资料位于本机 `/home/user/下载/NSY-G16-Plus-TTL-20261006`。扩容后恢复须使用 `storage-expand-20261009/expanded-root.itb`，SHA256 `a949f04090fab717229e77d604926fda33fda8af89cb230af445c0f208f91246`；旧仅接受 8 GiB 的启动包不能启动新根文件。备份、大镜像和原始日志继续保留本地。

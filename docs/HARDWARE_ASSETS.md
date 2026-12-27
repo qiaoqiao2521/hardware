@@ -27,13 +27,13 @@
 | HW-I5-3230M 板U组合 | 在手；当前用途与实装配置待补 |
 | HW-NSY-G16-PLUS | 在手；完整 Armbian、200 GiB 根文件与无线/Tailscale SSH 已验证；NPU 当前不可用，用户估计约 80℃，仅记录，见[设备档案](boards/nsy-g16-plus.md) |
 | HW-RK3568B2-ROUTER 路由板 | 在手；当前用途待补，不能因商品类别自动认定它就是J1900软路由 |
-| HW-RK3566-GOME 国美云 | 在手 GM800，RK3566 / 4GB；内部 Ubuntu 与 Android 双系统，88888888 无线、拔网线重启后局域网/Tailscale SSH及固定 NPU 模型已验证，见[设备档案](boards/gm800.md) |
+| HW-RK3566-GOME 国美云 | 在手 GM800，RK3566 / 4GB；内部 Ubuntu 与 Android 双系统，backup-wifi 无线、拔网线重启后局域网/Tailscale SSH及固定 NPU 模型已验证，见[设备档案](boards/gm800.md) |
 | HW-RK3566-GOME-534 国美云（第二台） | 原厂安卓11与Ubuntu22.04双系统，10秒默认Ubuntu；触摸、固定NPU、相机颜色修复及当次Tailscale SSH已记录，Wi-Fi关联与重启恢复另验，见[新机档案](boards/gm800-534.md) |
 | HW-HM170 平台 | 在手；i7-6820HK、32GB DDR3、HD530，Win11；P104-100为配套独显，网卡可用，声音问题未见解决回执；见下文及C01 |
 | HW-J1900-MONITOR | 在手，用于监控；板号、内存、盘与系统待补 |
 | HW-J1900-ROUTER | 在手，用于软路由；板号、内存、盘与系统待补 |
 | HW-J1900-B68TK 触摸工控机 | 在手，独立于上述两台；当前用途待补，历史体检仍保留 |
-| HW-ROCK5C ROCK 5C Lite | 用户确认购买版本为RK3582、8GB；OTP确认RK3582；官方系统启动、6核、扩容与MobileNet三核推理已验收。当前首选MUQIAO-5G无线HTTPS/Tailscale SSH通过，88888888保留为备用；旧2.4GHz SSID已停用，见[板卡档案](boards/rock-5c-lite.md) |
+| HW-ROCK5C ROCK 5C Lite | 用户确认购买版本为RK3582、8GB；OTP确认RK3582；官方系统启动、6核、扩容与MobileNet三核推理已验收。当前首选home-5ghz无线HTTPS/Tailscale SSH通过，backup-wifi保留为备用；旧2.4GHz SSID已停用，见[板卡档案](boards/rock-5c-lite.md) |
 
 | 后续购买目标 | 用户给出的选择理由／设想 |
 |---|---|
@@ -55,7 +55,7 @@ V15B、Wyse5070、黑豹X2与离网Mesh通信节点（HW-LORA-MESHTASTIC）为�
 | HW-J1900-ROUTER 软路由 | 用户确认在手，用于软路由；与监控及触摸机为不同设备 | 板号、内存、盘、网口与系统待补；不沿用B68TK配置 | 保留软路由职责；不默认腾空或重装为HAOS |
 | HW-J1900-B68TK 触摸工控机 | 用户确认在手且为另外一台；历史报告：康士达 K-B68TK-J1900；J1900 4核4线程；1条8GB；Kston 128GB SATA；Ubuntu 24.04.5；Legacy BIOS | 双 Intel I211；6路真实 UART；eGalax触摸、ALC282音频已枚举；当时未装无线卡。详见[设备档案](boards/j1900-b68tk.md) | 当前用途待补；触摸/接口实验候选。若评估HAOS，须先确认可用性与UEFI；历史Legacy启动不满足官方直接安装前提 |
 | J1900 D3 线索 | 现有本地图片文件名包含 `j1900-d3`；文件名不足以确认主板型号或独立设备 | 图片为监控画面，没有建立与 B68TK 的机器对应关系 | 保留线索，归并关系待核实；不增加确定设备数量 |
-| HW-ROCK5C ROCK 5C Lite | 用户确认RK3582、8GB LPDDR4X；官方Lite为2×A76+4×A55、无GPU、5 TOPS NPU | OTP `35 82` 确认RK3582；官方Debian12 CLI现为6核、rootfs229G，当前MUQIAO-5G无线HTTPS/Tailscale SSH通过，88888888保留为备用；RKNN2.0.0b0/RKNPU0.9.6的MobileNet三核推理一致。矩阵API数值差异及启动资源警告仍待核实。[板卡档案](boards/rock-5c-lite.md) | Frigate检测试验候选；接续目标YOLO/VPU与持续负载验收 |
+| HW-ROCK5C ROCK 5C Lite | 用户确认RK3582、8GB LPDDR4X；官方Lite为2×A76+4×A55、无GPU、5 TOPS NPU | OTP `35 82` 确认RK3582；官方Debian12 CLI现为6核、rootfs229G，当前home-5ghz无线HTTPS/Tailscale SSH通过，backup-wifi保留为备用；RKNN2.0.0b0/RKNPU0.9.6的MobileNet三核推理一致。矩阵API数值差异及启动资源警告仍待核实。[板卡档案](boards/rock-5c-lite.md) | Frigate检测试验候选；接续目标YOLO/VPU与持续负载验收 |
 | HW-RK3566-GOME 国美云 GM800 | 2026-10-08 实机 GM260200522、RK3566、4 核、Linux 内存约3.8 GiB；128GB与8英寸沿用历史线索 | 内部 Ubuntu22.04.3 / 4.19.219，Android12双系统；100Mbps有线与5805MHz AIC无线已连通；见[设备档案](boards/gm800.md) | 本地触摸实验终端；无线重启/SSH、固定 NPU 模型、免锁屏及扬声器通过；相机曾偏绿，2026-10-18已有匹配RKAIQ/IQ颜色修复回执；大模型与持续负载未验收 |
 | HW-RK3566-GOME-534 国美云 GM800（第二台） | 2026-10-18 GM260200534；约3.8GiB RAM、116.5GiB内部盘 | Android11 + Ubuntu22.04.3 / 4.19.219；10秒默认Ubuntu，见[设备档案](boards/gm800-534.md) | 普通用户NPU固定小模型30次通过，菜单/桌面触摸及唤醒免密码通过；相机颜色2026-10-18已修复并抓帧，Tailscale SSH当次通过；Wi-Fi关联、重启恢复与持续负载待验收 |
 | HW-NSY-G16-PLUS | 用户称 RK3566，独立鉴定待补；约 4GB RAM、256GB 级 eMMC | WAN/LAN1/LAN2/LAN3；MT7615 双频短测通过；完整 Armbian 与 200 GiB 根文件已验证。NPU 当前不可用；用户估计约 80℃，与软件读数有差异，未定位 | [设备档案](boards/nsy-g16-plus.md)；本轮仅记录温度。与旧 RK3568B2-ROUTER 关系待核实，不新增确定设备数量 |
@@ -107,7 +107,7 @@ ROCK 5C来源：[原快照](../snapshots/rock-5c.json)；Pi 5来源：[原快照
 | HW-LENOVO-S4070 联想S40-70 | 历史设备线索，当前归属待核实 | 159元、红色、i7与R5 M230贴标；旧商品称可开机、忘记密码、含电源 | 配置来自贴标/摘要，不作为CPU/GPU实测；不按商品标题登记验机通过。C03 |
 | HW-AM40 AM40工控盒 | 历史已有；RK3399别名待归并 | RK3399；历史Windows Loader读到Samsung eMMC约29820MB；回顾记录2026-10-17树莓派侧rkdeveloptool清理前300MiB并复位 | 清理完成仅为回顾记录，本轮未操作；清理后的完整系统启动/SSH未验收，不安排再次擦写。C04 |
 | HW-RPI2B 树莓派2B | 历史拥有，1套 | 32GB TF、3.5寸SPI触摸屏套装 | 2026-05-23用户设备记录；“功能正常”为卖家声明，未取回独立验机；不受Pi5售出结论自动影响。C05 |
-| HW-REDMI-K70PRO | 历史到手，1台 | Redmi K70 Pro、24GB+1TB、墨羽色；2026-05-24有开机验机经历 | 手机服务/Termux等为用途规划，不登记所有部署已完成；不写IMEI和账号信息。C05 |
+| HW-REDMI-K70PRO | 历史到手，1台 | phone-1、24GB+1TB、墨羽色；2026-05-24有开机验机经历 | 手机服务/Termux等为用途规划，不登记所有部署已完成；不写IMEI和账号信息。C05 |
 | HW-HP-LEGACY-BOARD 惠普旧板（补状态） | 沿用原条目，不新增机器 | 回顾摘要记录主板已点亮；准确板号、CPU、内存仍未确认 | 不据外观锁定4000 Pro，也不据点亮认定所有槽位通过。C03 |
 
 ### 显卡、电源、存储与附件

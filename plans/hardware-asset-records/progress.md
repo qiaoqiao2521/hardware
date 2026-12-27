@@ -8,7 +8,7 @@
 
 2026-10-12历史规划阶段：当时完成RockDepth硬件侧评审，状态为 `backlog / planned`，未操作板卡；此边界已被用户随后的部署要求与首期验收替代。历史评审保留在 `docs/boards/rock-5c-lite.md#rockdepth-硬件侧未来待办`，当前结论见该档案的实验部署与验收节。
 
-2026-10-08：用户确认家庭SSID已由MUQIAO-2.4G改为MUQIAO-5G，密码不变，旧SSID不再使用。已原位更新home-wifi，首选优先级100、自动连接重试2次；88888888保留为备用，优先级30。当前wlan0=192.168.0.5/24、5200MHz，默认路由metric40，DNS使用家庭网关；无网线连接时，新建Tailscale SSH与强制无线HTTPS200通过，回退检查点已销毁。电脑Wi-Fi未切换。此前官方系统6核、rootfs229G与MobileNet三核验收结果保留；矩阵API差异、目标YOLO/VPU、持续负载、冷启动与实际备用切换仍待验收，旧2.4GHz关联问题转为历史记录。
+2026-10-08：用户确认家庭SSID已由home-2.4ghz改为home-5ghz，密码不变，旧SSID不再使用。已原位更新home-wifi，首选优先级100、自动连接重试2次；backup-wifi保留为备用，优先级30。当前wlan0=192.168.1.x/24、5200MHz，默认路由metric40，DNS使用家庭网关；无网线连接时，新建Tailscale SSH与强制无线HTTPS200通过，回退检查点已销毁。电脑Wi-Fi未切换。此前官方系统6核、rootfs229G与MobileNet三核验收结果保留；矩阵API差异、目标YOLO/VPU、持续负载、冷启动与实际备用切换仍待验收，旧2.4GHz关联问题转为历史记录。
 
 ## Done
 
@@ -26,7 +26,7 @@
 - 已补全新增设备与历史价格，分列两种RK3568B2线索；条件化HP机型/8GB上限，修正Dell内存版本差异与旧电源风险评价。
 - 仍仅保留本地监控画面；新增附件不复制进公开仓库，没有增加实机验收结论。
 - 独立复核纠正Firefly丝印并补回两条旧助手线索；最终无阻断问题，33处相对链接与文档diff检查通过。
-- 仅8份Markdown文件纳入本次内容提交；凭据/带认证URL检查通过，监控图片未提交。有效账号为qiaoqiao2521（238822818），现有公开仓库身份与双向remote已确认，没有改变可见性或账户配置。
+- 仅8份Markdown文件纳入本次内容提交；凭据/带认证URL检查通过，监控图片未提交。有效账号为legacy-owner（redacted-id），现有公开仓库身份与双向remote已确认，没有改变可见性或账户配置。
 - 内容提交 `4ee4d348f0a392672dc6c84eaeb718fc8514f8e1` 的push成功后，用独立远端引用读取确认相同哈希。
 - 当前聊天outputs更新资产总表、选型附录、监控计划及两份B68TK历史档案，共五份；35处本地链接有效，其他仓库链接固定到上述内容提交，摘要清单留在聊天work目录。
 
@@ -47,7 +47,7 @@
 - 静态矩阵改为Lite规格，旧性能值标明型号绑定缺失，不将其作为Lite的N100当量或功能证明；旧snapshot未修改。
 - 5项标准库unittest、实际matrix CLI、29处相对链接、diff格式检查与独立复核通过。
 - SSH旧别名连接超时，Tailscale两个同名记录显示离线，mDNS未解析；已异步询问当前地址。未读取远端CPU/OTP或执行部署、刷写、重启、压力测试。
-- 内容提交 `4304491aa8e12235434f2edd519a4524a85989b8` 已推送；账号qiaoqiao2521（238822818）、仓库身份和双向remote已确认，9份文件范围及敏感内容检查通过。独立远端引用与GitHub提交文件列表一致，工作树仅保留既有本地监控画面。
+- 内容提交 `4304491aa8e12235434f2edd519a4524a85989b8` 已推送；账号legacy-owner（redacted-id）、仓库身份和双向remote已确认，9份文件范围及敏感内容检查通过。独立远端引用与GitHub提交文件列表一致，工作树仅保留既有本地监控画面。
 
 ## ROCK重新上线现场检查
 
@@ -68,11 +68,11 @@
 - 旧系统文件、分区与启动元数据已作受限本地备份，浏览器目录不复制；账号密码、无线凭据、SSH私钥和个人镜像均未加入仓库或Ventoy原版镜像。
 - 官方原版SHA-512通过；离线账号、sudo组、密码哈希、NetworkManager/SSH真实解析、首次启动覆盖与ext4/FAT检查通过。
 - 4860060672字节写入与完整读回SHA-256一致，TF安全移除；Ventoy原版757179348字节复制后再次匹配官方SHA-512。
-- 本机SSH别名已切至muqiao@rock-5c.local，保留维护公钥与原主机密钥身份；旧Tailscale地址不作为新系统验收入口。实际启动/无线IP直连SSH/NPU推理仍待确认。
+- 本机SSH别名已切至user@rock-5c.local，保留维护公钥与原主机密钥身份；旧Tailscale地址不作为新系统验收入口。实际启动/无线IP直连SSH/NPU推理仍待确认。
 
 ## ROCK新系统现场验收（2026-10-08）
 
-- 新DHCP租约与严格主机密钥检查绑定到ROCK，有线10.42.0.221与mDNS别名新会话通过；公钥和独立密码登录均成功，sudo认证通过。
+- 新DHCP租约与严格主机密钥检查绑定到ROCK，有线10.0.0.x与mDNS别名新会话通过；公钥和独立密码登录均成功，sudo认证通过。
 - 现场Debian12、6.1.43-15-rk2312、在线0-5共6核、rootfs229G；RKNPU0.9.6绑定与renderD129已确认，资源警告与模型推理保留未验收状态。
 - 家庭Wi-Fi配置与凭据存在，但AIC8800D80关联拒绝；关闭省电重试未改善，已恢复。电脑原Wi-Fi保持不变，无线SSH仍待验收。
 
@@ -80,7 +80,7 @@
 
 - 本轮官方MobileNet三核模型路径与Tailscale远端SSH已验收；临时登记密钥文件已删除，旧节点保留。根Codex接续矩阵API数值差异、NPU启动资源警告和目标YOLO/VPU；不能把短模型测试扩展为所有算子或持续负载通过。
 
-- 新系统88888888无线独立联网与SSH已验收；电脑原Wi-Fi保持不变。原MUQIAO-2.4G关联失败原因尚未定位，不直接判定密码错误；如后续需要该SSID，由根Codex独立接续。
+- 新系统backup-wifi无线独立联网与SSH已验收；电脑原Wi-Fi保持不变。原home-2.4ghz关联失败原因尚未定位，不直接判定密码错误；如后续需要该SSID，由根Codex独立接续。
 - 此前探针修复与CPU/OTP现场记录已交付。本轮GPU/NPU官方与节点状态复核完成；设备功能验证仍待执行。
 - ROCK的有线SSH、CPU与芯片标识检查已完成；接续owner：根Codex。旧Armbian为何保留8核的原因仍未确定，新官方系统已确认6核；最短入口见 `docs/boards/rock-5c-lite.md`。
 - 后续现场工作从ROCK启动链差异、驱动兼容性与单路摄像头基线开始；用户告知已上线与本机SSH连通分别记录。
@@ -99,7 +99,7 @@
 ## GM800 网络接续（2026-10-08）
 
 - 用户授权根Codex接管GM800无线、SSH与内网穿透；可信USB核对GM260200522与Ubuntu/systemd后完成单机配置，ROCK保持原配置。
-- AIC原厂SDIO模块匹配4.19.219；SSID88888888关联、有线与无线公钥SSH、强制无线HTTPS200通过。NetworkManager有线自动连接与Wi-Fi加载服务已配置。
+- AIC原厂SDIO模块匹配4.19.219；SSIDbackup-wifi关联、有线与无线公钥SSH、强制无线HTTPS200通过。NetworkManager有线自动连接与Wi-Fi加载服务已配置。
 - 两次失联前日志均记录Power key pressed与Powering Off；改为logind忽略短按，并完成重启。没有将失联归因于驱动崩溃，没有卸载AIC模块。
 - 使用API核实的已有单次Tailscale密钥登记gm800-522；两端索引标记consumed、目标临时副本删除。电脑与外部Greenrise的严格公钥OpenSSH均通过。
 - 网线拔出后重启，用户选择Ubuntu；新启动、eth0 carrier0、无线自动连接、服务自启和远程SSH均通过。普通gm800固定CNN30次输出比较PASS，runtime2.3.2/driver0.4.2，最大绝对误差0.000141769648。
@@ -156,7 +156,7 @@
 ## RockDepth电脑端访问修正（2026-10-12）
 
 - 复现：本机直连18087首页HTTP200，经已配置的本机HTTP代理返回502；用户粘贴的页面错误为ERR_HTTP_RESPONSE_CODE_FAILURE。Tailscale SSH、NPU unit和实时状态均通过读取检查，零推理错误。
-- 修正：仅给电脑的GNOME系统代理ignore-hosts追加100.67.14.84，通过当前用户桌面D-Bus持久化并读回；保留原例外、manual模式和服务器配置。首轮无桌面D-Bus的写入未生效，读回断言识别后改用已核对所有者的用户bus重试成功。
+- 修正：仅给电脑的GNOME系统代理ignore-hosts追加100.64.0.x，通过当前用户桌面D-Bus持久化并读回；保留原例外、manual模式和服务器配置。首轮无桌面D-Bus的写入未生效，读回断言识别后改用已核对所有者的用户bus重试成功。
 - 验收边界：修正后直连首页200、ready=true、源online、约1.98FPS。浏览器控制被工具安全策略拒绝，当时已请用户刷新，显示未确认；后续用户要求停服，页面复测随之停止。本线程未重启或更改板端服务，软件侧持续流及故障专项所有权不变。
 - 接续owner：根Codex；用户反馈仍报错时，先核对浏览器实际代理是否采用系统直连例外，不盲目重启ROCK。原LoRa条目及私人图片沿用既有保留原因与复核入口。
 - 知识收尾：no_reusable_delta；此次小修正的地址、桌面代理与验收边界保存在板卡档案，不另建共享知识或运行日志。
@@ -201,7 +201,7 @@
 
 ## 新机534 Tailscale登记（2026-10-18）
 
-- 按用户要求完成GM260200534独立登记，官方Tailscale1.104.1、tag:server、100.102.209.108。核对直连身份和SSH指纹，再从管理电脑通过Tailscale地址实际公钥登录确认hostname/serial。
+- 按用户要求完成GM260200534独立登记，官方Tailscale1.104.1、tag:server、100.64.0.x。核对直连身份和SSH指纹，再从管理电脑通过Tailscale地址实际公钥登录确认hostname/serial。
 - tailscaled和SSH active/enabled；保留accept-dns=false、accept-routes=false、ssh=false与无路由/出口广告。nft接口不兼容经只读检查确认，legacy规则成功后切换IPv4/IPv6后端，当前Health为空。
 - 新别名gm800-534与gm800-534-lan独立，不改522别名。一次性登记凭据目标临时文件已清理，不入Git。网络仍依赖共享以太网，Wi-Fi关联、异地独立网络和重启恢复未验收。
 - 知识收尾：already_covered；复用tailscale-network-config的独立设备登记、凭据隔离和实际SSH验收。LoRa与私人监控图保持既有pending说明和owner。

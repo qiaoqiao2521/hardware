@@ -64,7 +64,7 @@ CMAKE_FIND_PACKAGE_REDIRECTS_DIR:STATIC=E:/web/embedded/at89s52_blink_sdcc/build
 CMAKE_INSTALL_PREFIX:PATH=C:/Program Files (x86)/CMAKE_TRY_COMPILE
 
 //make program
-CMAKE_MAKE_PROGRAM:FILEPATH=C:/Users/11614/AppData/Local/Programs/Python/Python314/Scripts/ninja.exe
+CMAKE_MAKE_PROGRAM:FILEPATH=C:/Users/user/AppData/Local/Programs/Python/Python314/Scripts/ninja.exe
 
 //Flags used by the linker during the creation of modules during
 // all build types.

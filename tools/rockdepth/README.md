@@ -21,8 +21,8 @@
 在已有Python3.11环境中创建独立venv。使用CPU版Torch，避免为转换安装CUDA依赖：
 
 ```bash
-uv venv --python 3.11 /home/muqiao/.cache/rockdepth-board/convert-venv
-uv pip install --python /home/muqiao/.cache/rockdepth-board/convert-venv/bin/python \
+uv venv --python 3.11 /home/user/.cache/rockdepth-board/convert-venv
+uv pip install --python /home/user/.cache/rockdepth-board/convert-venv/bin/python \
   --torch-backend cpu -r tools/rockdepth/requirements-convert.txt
 ```
 
@@ -31,7 +31,7 @@ Toolkit2 2.3.2实际调用 `onnx.mapping` 和 `pkg_resources`。本轮固定ONNX
 使用软件侧已经固定哈希的ONNX，输出必须为新路径：
 
 ```bash
-/home/muqiao/.cache/rockdepth-board/convert-venv/bin/python \
+/home/user/.cache/rockdepth-board/convert-venv/bin/python \
   tools/rockdepth/convert_da2.py /absolute/model.onnx /absolute/new-model.rknn \
   --expected-sha256 ONNX_SHA256
 ```
@@ -40,7 +40,7 @@ Toolkit2 2.3.2实际调用 `onnx.mapping` 和 `pkg_resources`。本轮固定ONNX
 
 ## 板端目录与依赖
 
-板端运行目录为 `/home/muqiao/rockdepth`：`app/`保存软件侧服务文件，`models/`和`media/`保存私有运行输入，`lib/`保存实验Runtime，`evidence/`和`logs/`保存本机证据。
+板端运行目录为 `/home/user/rockdepth`：`app/`保存软件侧服务文件，`models/`和`media/`保存私有运行输入，`lib/`保存实验Runtime，`evidence/`和`logs/`保存本机证据。
 
 Radxa镜像缺少ensurepip时，可以使用 `venv --without-pip --system-site-packages`，通过已校验的pip wheel引导pip，再将[板端依赖](requirements-board.txt)安装到该venv。继承的系统包与实验安装包分别记录；不在系统Python里执行pip升级。当前FFmpeg来自imageio-ffmpeg 0.6.0，版本为7.0.2-static。
 
@@ -52,12 +52,12 @@ Radxa镜像缺少ensurepip时，可以使用 `venv --without-pip --system-site-p
 
 将[MediaMTX配置](systemd/mediamtx.yml)复制到 `config/mediamtx.yml`。RTSP只监听127.0.0.1:18554、使用TCP；MoQ、RTMP、HLS、WebRTC、SRT及管理接口关闭，避免默认额外监听器和自动证书。
 
-将三个用户unit复制到 `/home/muqiao/.config/systemd/user/`。CPU网页绑定既有Tailscale地址100.67.14.84:18086。路径与地址变化时先修订模板，不能盲目沿用。
+将三个用户unit复制到 `/home/user/.config/systemd/user/`。CPU网页绑定既有Tailscale地址100.64.0.x:18086。路径与地址变化时先修订模板，不能盲目沿用。
 
 ```bash
 systemd-analyze --user verify ~/.config/systemd/user/rockdepth*.service
 systemctl --user daemon-reload
-sudo loginctl enable-linger muqiao
+sudo loginctl enable-linger user
 systemctl --user enable --now rockdepth-mediamtx rockdepth-publisher rockdepth
 ```
 
@@ -90,7 +90,7 @@ systemctl --user disable --now rockdepth.service
 sudo systemctl enable --now rockdepth-npu
 ```
 
-该unit以muqiao运行，补充video/render组；失败重启间隔2秒、停止上限10秒。它使用已运行的localhost回放源，不复制另一套视频服务。NPU为当前默认后端；CPU unit保留而停用自启，避免重启后双重推理。切回CPU前先停止NPU，服务管理需要各自正确的system/user上下文，不能假定不同SSH会话共享sudo缓存。
+该unit以user运行，补充video/render组；失败重启间隔2秒、停止上限10秒。它使用已运行的localhost回放源，不复制另一套视频服务。NPU为当前默认后端；CPU unit保留而停用自启，避免重启后双重推理。切回CPU前先停止NPU，服务管理需要各自正确的system/user上下文，不能假定不同SSH会话共享sudo缓存。
 
 ## 原始输出验收与证据
 

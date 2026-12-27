@@ -163,7 +163,7 @@ CMAKE_INSTALL_PREFIX:PATH=C:/Program Files (x86)/embedded_firmware
 CMAKE_LINKER:FILEPATH=C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/arm-none-eabi-ld.exe
 
 //No help, variable specified on the command line.
-CMAKE_MAKE_PROGRAM:UNINITIALIZED=C:/Users/11614/AppData/Local/Programs/Python/Python314/Scripts/ninja.exe
+CMAKE_MAKE_PROGRAM:UNINITIALIZED=C:/Users/user/AppData/Local/Programs/Python/Python314/Scripts/ninja.exe
 
 //Flags used by the linker during the creation of modules during
 // all build types.
